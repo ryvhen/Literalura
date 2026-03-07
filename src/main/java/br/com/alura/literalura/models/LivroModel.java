@@ -1,5 +1,6 @@
 package br.com.alura.literalura.models;
 
+import br.com.alura.literalura.DTO.LivroDTO;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class LivroModel {
     private String linguagem;
     private Integer numeroDownloads;
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "tb_livro_autor",
             joinColumns = @JoinColumn(name = "livro_id"),
@@ -62,5 +63,21 @@ public class LivroModel {
 
     public void setAutores(List<AutorModel> autores) {
         this.autores = autores;
+    }
+
+    public LivroModel() {}
+
+    public LivroModel(LivroDTO dados) {
+        this.titulo = dados.titulo();
+        this.linguagem = dados.linguagem().getFirst();
+        this.numeroDownloads = dados.numeroDownloads();
+    }
+
+    @Override
+    public String toString() {
+        return ("\nTítulo: " + getTitulo() +
+                "\nAutor: " + getAutores().getFirst().getNome() +
+                "\nLinguagem: " + getLinguagem() +
+                "\nNumero de downloads: " + getNumeroDownloads());
     }
 }

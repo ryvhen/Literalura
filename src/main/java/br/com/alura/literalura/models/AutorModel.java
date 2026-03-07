@@ -1,5 +1,6 @@
 package br.com.alura.literalura.models;
 
+import br.com.alura.literalura.DTO.AutorDTO;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -57,5 +58,20 @@ public class AutorModel {
 
     public void setLivros(List<LivroModel> livros) {
         this.livros = livros;
+    }
+
+    public AutorModel() {}
+
+    public AutorModel(AutorDTO dados) {
+        this.nome = dados.nome();
+        this.anoDeNascimento = dados.anoDeNascimento();
+        this.anoDeFalecimento = dados.anoDeFalecimento();
+    }
+
+    @Override
+    public String toString() {
+        return ("\nNome: " + getNome() +
+                "\nAno de nascimento: " + getAnoDeNascimento() +
+                "\nAno de falecimento: " + getAnoDeFalecimento());
     }
 }

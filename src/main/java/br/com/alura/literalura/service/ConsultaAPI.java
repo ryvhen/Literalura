@@ -12,7 +12,9 @@ import java.net.http.HttpResponse;
 @Service
 public class ConsultaAPI {
 
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client = HttpClient.newBuilder()
+            .followRedirects(HttpClient.Redirect.ALWAYS)
+            .build();
 
     public DadosBusca buscarLivro(String nomeLivro) throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
