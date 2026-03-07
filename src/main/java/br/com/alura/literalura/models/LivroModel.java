@@ -13,6 +13,7 @@ public class LivroModel {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @Column(length = 1000)
     private String titulo;
     private String linguagem;
     private Integer numeroDownloads;
