@@ -40,8 +40,12 @@ public class Principal {
                 """;
         while (opcao != 0) {
             System.out.println(menu);
-            opcao = leitura.nextInt();
-            leitura.nextLine();
+            try {
+                opcao = Integer.parseInt(leitura.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("\n!!! Digite apenas números !!!\n");
+                opcao = -1;
+            }
 
             switch (opcao) {
                 case 1:
