@@ -115,6 +115,7 @@ Listando livros
 <img width="537" height="265" alt="image" src="https://github.com/user-attachments/assets/58e518bb-a8db-4fd5-ae0f-0caa8afd13a1" />
 
 Listando autores
+<br>
 <img width="426" height="215" alt="image" src="https://github.com/user-attachments/assets/84723c02-ee6b-4fb9-9481-3ec17670c99c" />
 
 Listando autores vivos de acordo com o ano selecionado (Escolhi 1850)
